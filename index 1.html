@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laptop-Room | E-Business Portal</title>
+    <style>
+        /* CSS STYLING */
+        :root {
+            --lemon-green: #ADFF2F;
+            --deep-black: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --text-white: #ffffff;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--deep-black);
+            color: var(--text-white);
+        }
+
+        /* Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #000;
+            border-bottom: 3px solid var(--lemon-green);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--lemon-green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: var(--text-white);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--lemon-green);
+        }
+
+        .btn-portal {
+            padding: 10px 18px;
+            border: 2px solid var(--lemon-green);
+            border-radius: 4px;
+        }
+
+        .admin-link {
+            background-color: var(--lemon-green);
+            color: var(--deep-black) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&q=80&w=1000');
+            background-size: cover;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            color: var(--lemon-green);
+        }
+
+        /* Product Grid (3 Columns) */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            border-left: 5px solid var(--lemon-green);
+            padding-left: 15px;
+            margin-bottom: 30px;
+        }
+
+/* Updated Product Grid - This makes it switch based on screen size */
+.laptop-grid {
+    display: grid;
+    /* This 'auto-fit' command is the magic: it wraps items automatically */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 25px;
+    margin-top: 30px;
+}
+
+/* Optional: Make the Hero text smaller on phones so it doesn't overflow */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 1.8rem;
+    }
+    header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    nav {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+        .product-card {
+            background-color: var(--card-bg);
+            border: 1px solid #333;
+            padding: 20px;
+            border-radius: 8px;
+            transition: transform 0.3s, border-color 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--lemon-green);
+        }
+
+        .laptop-photo {
+            width: 100%;
+            height: 180px;
+            background-color: #333;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: #666;
+            overflow: hidden;
+        }
+
+        .laptop-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .specs-list {
+            font-size: 0.9rem;
+            color: #ccc;
+            margin: 10px 0;
+            line-height: 1.4;
+        }
+
+        .price-tag {
+            font-size: 1.5rem;
+            color: var(--lemon-green);
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Admin Controls */
+        .admin-controls {
+            margin-top: auto;
+            padding-top: 15px;
+            border-top: 1px solid #444;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-remove {
+            background: none;
+            border: 1px solid #ff4d4d;
+            color: #ff4d4d;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .btn-remove:hover {
+            background: #ff4d4d;
+            color: white;
+        }
+
+        .add-new-container {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            border: 2px dashed var(--lemon-green);
+        }
+
+        .btn-add {
+            background-color: var(--lemon-green);
+            color: black;
+            border: none;
+            padding: 12px 25px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        /* Contact Section */
+        footer {
+            background-color: #000;
+            padding: 50px 8%;
+            border-top: 2px solid var(--lemon-green);
+            margin-top: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .contact-item h4 {
+            color: var(--lemon-green);
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 900px) {
+            .laptop-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .laptop-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Laptop-Room</div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="#" class="btn-portal">Customer Login</a>
+            <a href="#" class="btn-portal admin-link">Admin Portal</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to Laptop-Room</h1>
+        <p>Premium hardware for professionals, gamers, and students.</p>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">Available Inventory</h2>
+        
+        <div class="laptop-grid" id="laptopGrid">
+            
+            <div class="product-card">
+                <div class="laptop-photo">
+                    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&q=80&w=400" alt="Laptop">
+                </div>
+                <h3>ZenBook Pro</h3>
+                <div class="specs-list">
+                    Intel i9 | 32GB RAM | 1TB SSD<br>
+                    15.6" 4K OLED Display
+                </div>
+                <div class="price-tag">$2,499</div>
+                <div class="admin-controls">
+                    <span>Admin View:</span>
+                    <button class="btn-remove" onclick="removeProduct(this)">Remove</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="laptop-photo">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&q=80&w=400" alt="Laptop">
+                </div>
+                <h3>EliteBook G8</h3>
+                <div class="specs-list">
+                    Ryzen 7 | 16GB RAM | 512GB SSD<br>
+                    Business Grade Security
+                </div>
+                <div class="price-tag">$1,200</div>
+                <div class="admin-controls">
+                    <span>Admin View:</span>
+                    <button class="btn-remove" onclick="removeProduct(this)">Remove</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="laptop-photo">
+                    <img src="https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&q=80&w=400" alt="Laptop">
+                </div>
+                <h3>Gaming Beast</h3>
+                <div class="specs-list">
+                    RTX 4080 | 32GB RAM | 2TB SSD<br>
+                    165Hz Refresh Rate
+                </div>
+                <div class="price-tag">$3,100</div>
+                <div class="admin-controls">
+                    <span>Admin View:</span>
+                    <button class="btn-remove" onclick="removeProduct(this)">Remove</button>
+                </div>
+            </div>
+
+            </div>
+
+        <div class="add-new-container">
+            <h3>Administrator Dashboard</h3>
+            <p>Use the button below to add new stock to the 3-column list.</p>
+            <button class="btn-add" onclick="addProduct()">+ Add New Laptop to List</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="contact-info" id="contact">
+            <div class="contact-item">
+                <h4>Contact Us</h4>
+                <p>Email: info@laptoproom.com</p>
+                <p>Phone: +255 695 715 102</p>
+            </div>
+            <div class="contact-item">
+                <h4>Location</h4>
+                <p>Main Street, Tech District</p>
+                <p>Dar es Salaam, Tanzania</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FUNCTION TO REMOVE LAPTOP
+        function removeProduct(button) {
+            if(confirm("Are you sure this item is out of stock?")) {
+                const card = button.closest('.product-card');
+                card.style.opacity = '0';
+                setTimeout(() => card.remove(), 300);
+            }
+        }
+
+        // FUNCTION TO ADD LAPTOP (SIMULATION)
+        function addProduct() {
+            const grid = document.getElementById('laptopGrid');
+            const newCard = document.createElement('div');
+            newCard.className = 'product-card';
+            
+            // Default placeholder content for new addition
+            newCard.innerHTML = `
+                <div class="laptop-photo">New Arrival Photo</div>
+                <h3>New Laptop Model</h3>
+                <div class="specs-list">
+                    Enter Specifications Here<br>
+                    (RAM | CPU | Storage)
+                </div>
+                <div class="price-tag">$0.00</div>
+                <div class="admin-controls">
+                    <span>Admin View:</span>
+                    <button class="btn-remove" onclick="removeProduct(this)">Remove</button>
+                </div>
+            `;
+            
+            grid.appendChild(newCard);
+            newCard.scrollIntoView({behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
